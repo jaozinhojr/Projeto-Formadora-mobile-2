@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>API - Lista de Pokémon</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- 1. Mostra um ícone de "carregando" enquanto os dados não chegam -->
+  <div *ngIf="isLoading" class="ion-text-center">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando dados na PokéAPI...</p>
+  </div>
+
+  <!-- 2. A lista só aparece quando 'isLoading' for falso (ou seja, os dados chegaram) -->
+  <ion-list *ngIf="!isLoading">
+    <!-- 3. O *ngFor cria um <ion-item> para cada pokémon no nosso array -->
+    <ion-item *ngFor="let pokemon of pokemons; let i = index">
+      <ion-label>
+        <!-- O 'i + 1' é para numerar a lista. O pipe 'titlecase' deixa a primeira letra maiúscula -->
+        <h2>{{ i + 1 }}. {{ pokemon.name | titlecase }}</h2>
+        <p>URL do Detalhe: {{ pokemon.url }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+

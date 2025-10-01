@@ -1,0 +1,27 @@
+// Arquivo: src/app/identificacao/identificacao.page.scss
+
+// ... (pode haver algum código aqui já)
+
+
+
+.profile-image {
+  // 1. Define um tamanho máximo para a imagem
+  // A imagem terá no máximo 150 pixels de largura, mas pode ser menor se o card for muito estreito.
+  max-width: 150px;
+
+  // 2. Define uma altura automática para não distorcer a imagem
+  height: auto;
+
+  // 3. Centraliza a imagem horizontalmente
+  // 'margin: 0 auto' não funciona bem aqui, então usamos 'display: block' e 'margin-left/right: auto'
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+
+  // 4. (Opcional) Adiciona um espaçamento acima e abaixo da imagem
+  margin-top: 16px;
+  margin-bottom: 10px;
+
+  // 5. (Opcional) Deixa a imagem redonda, fica muito bom para fotos de perfil!
+  border-radius: 30%;
+}

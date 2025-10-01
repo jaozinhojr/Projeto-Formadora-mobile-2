@@ -1,27 +1,25 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar color="primary">
     <ion-title>
-      Inbox
+      Página Inicial
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
-    <ion-refresher-content></ion-refresher-content>
-  </ion-refresher>
+<ion-content class="ion-padding">
+  <!-- Adicione um título ou texto se quiser -->
+  <h2>Bem-vindo ao meu Projeto!</h2>
+  <p>Esta é a minha página inicial que contém ligação com a minha identificação e uma API de lista de Pokémons.</p>
 
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">
-        Inbox
-      </ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Botão para a página de Identificação -->
+  <ion-button expand="block" routerLink="/identificacao">
+    Minha Identificação
+    <ion-icon slot="end" name="person-circle-outline"></ion-icon>
+  </ion-button>
 
-  <ion-list>
-    @for (message of getMessages(); track message) {
-      <app-message [message]="message"></app-message>
-    }
-  </ion-list>
+  <!-- Botão para a página da API -->
+  <ion-button expand="block" routerLink="/api" color="secondary">
+    Página da API
+    <ion-icon slot="end" name="cloud-download-outline"></ion-icon>
+  </ion-button>
 </ion-content>
